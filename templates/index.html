@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Intelligence Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <h1>📡 WiFi Intelligence Dashboard</h1>
+        <p>Wireless Network Discovery &amp; Security Assessment Platform</p>
+    </header>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+
+        <div class="card">
+            <h3>Total Networks</h3>
+            <p>{{ stats.total_networks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>High Risk</h3>
+            <p>{{ stats.high_risk }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Open Networks</h3>
+            <p>{{ stats.open_networks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Risk</h3>
+            <p>{{ stats.average_risk }}</p>
+        </div>
+
+    </div>
+
+    <!-- Action Bar -->
+    <div class="actions">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search SSID...">
+
+        <div>
+            <a href="/history" class="btn">History</a>
+            <a href="/export" class="btn">Export CSV</a>
+        </div>
+
+    </div>
+
+    <!-- Network Table -->
+    <div class="table-wrapper">
+
+        <table id="networkTable">
+
+            <thead>
+                <tr>
+                    <th>SSID</th>
+                    <th>BSSID</th>
+                    <th>Signal</th>
+                    <th>Quality</th>
+                    <th>Security</th>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                    <th>Reasons</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for n in networks %}
+
+                <tr class="{{ n.risk_level|lower }}">
+
+                    <td>{{ n.ssid }}</td>
+
+                    <td>{{ n.bssid }}</td>
+
+                    <td>{{ n.signal }} dBm</td>
+
+                    <td>{{ n.signal_quality }}</td>
+
+                    <td>{{ n.security }}</td>
+
+                    <td>{{ n.risk_score }}/100</td>
+
+                    <td>
+                        <span class="badge {{ n.risk_level|lower }}">
+                            {{ n.risk_level }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if n.reasons %}
+                            {{ n.reasons | join(', ') }}
+                        {% else %}
+                            None
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+
+</html>

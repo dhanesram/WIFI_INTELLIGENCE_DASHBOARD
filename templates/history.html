@@ -1,0 +1,127 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Network History
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>
+            📚 Network History
+        </h1>
+
+        <p>
+            Historical Wi-Fi records stored
+            in SQLite database
+        </p>
+
+    </header>
+
+    <div class="actions">
+
+        <a href="/"
+           class="btn">
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>SSID</th>
+
+            <th>BSSID</th>
+
+            <th>Security</th>
+
+            <th>Risk Score</th>
+
+            <th>Risk Level</th>
+
+            <th>First Seen</th>
+
+            <th>Last Seen</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for network in networks %}
+
+        <tr>
+
+            <td>
+                {{ network.ssid }}
+            </td>
+
+            <td>
+                {{ network.bssid }}
+            </td>
+
+            <td>
+                {{ network.security }}
+            </td>
+
+            <td>
+                {{ network.risk_score }}
+            </td>
+
+            <td>
+
+                <span class="badge
+                {{ network.risk_level|lower }}">
+
+                    {{ network.risk_level }}
+
+                </span>
+
+            </td>
+
+            <td>
+                {{ network.first_seen }}
+            </td>
+
+            <td>
+                {{ network.last_seen }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
+```
