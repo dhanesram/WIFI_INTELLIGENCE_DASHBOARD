@@ -11,9 +11,6 @@ env/
 # Environment variables
 .env
 
-# SQLite database
-*.db
-
 # IDE files
 .vscode/
 .idea/
@@ -24,3 +21,6 @@ env/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+#CSV Reports
+*.csv
